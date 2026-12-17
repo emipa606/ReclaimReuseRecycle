@@ -43,7 +43,7 @@ public static class ThingDefGenerator_Reclaimed
         var recipeThings = DefDatabase<RecipeDef>.AllDefs
             .SelectMany(rcd => rcd.products
                 ?.Select(tcc => tcc.thingDef)
-                .Select(td => new { ResearchTechLevel = rcd.researchPrerequisite?.techLevel, Def = td }))
+                .Select(td => new { ResearchTechLevel = rcd.researchPrerequisite?.techLevel, Def = td })!)
             .GroupBy(t => t.Def)
             .Select(g => new
             {
@@ -118,7 +118,6 @@ public static class ThingDefGenerator_Reclaimed
             pathCost = 10,
             techHediffsTags = t.techHediffsTags != null ? [.. t.techHediffsTags] : null,
             statBases = [],
-            //SpawnOnUnpack = t,
             ReclamationType = type,
 
             modContentPack = contentPack
@@ -220,22 +219,17 @@ public static class ThingDefGenerator_Reclaimed
                         try
                         {
                             var work = d.GetStatValueAbstract(StatDefOf.WorkToMake);
-                            if (work >= 7500)
+                            switch (work)
                             {
-                                // EPOE synthetic, bionic & advanced
-                                return Complexity.Glittertech;
-                            }
-
-                            if (work >= 4000)
-                            {
-                                // EPOE simple & surrogate
-                                return Complexity.Advanced;
-                            }
-
-                            if (work > 0)
-                            {
-                                // EPOE basic
-                                return Complexity.Primitive;
+                                case >= 7500:
+                                    // EPOE synthetic, bionic & advanced
+                                    return Complexity.Glittertech;
+                                case >= 4000:
+                                    // EPOE simple & surrogate
+                                    return Complexity.Advanced;
+                                case > 0:
+                                    // EPOE basic
+                                    return Complexity.Primitive;
                             }
                         }
                         catch

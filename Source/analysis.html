@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Reclaim, Reuse, Recycle (Continued) analysis</title>
+</head>
+<body>
+<h1>Reclaim, Reuse, Recycle (Continued) analysis</h1>
+<h3 id="recommendations">Recommendations</h3>
+<h4 id="reclaimreuserecycle-invalidcastexception-in-thingdefgenerator_reclaimed.getcomplexity-on-rimworld-1.7-coreclr-aborts-play-data-loading">1. ReclaimReuseRecycle - InvalidCastException in ThingDefGenerator_Reclaimed.GetComplexity on RimWorld 1.7 (CoreCLR) aborts play data loading</h4>
+<p><strong>Priority:</strong> Highest
+<strong>Title:</strong> Fix InvalidCastException in GetComplexity on CoreCLR (RimWorld 1.7)
+<strong>Implementation Idea:</strong> Replace <code>Cast()</code> with <code>Select()</code> to convert <code>TechLevel?</code> values to <code>int</code> for comparison, avoiding the <code>InvalidCastException</code>.
+<strong>Confidence:</strong> High
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/2bLS1T2I">Trello Card</a></p>
+<h4 id="reclaim-reuse-recycle-continued">2. Reclaim, Reuse, Recycle (Continued)</h4>
+<p><strong>Priority:</strong> High
+<strong>Title:</strong> Ensure compatibility with Vanilla Genetics Expanded
+<strong>Implementation Idea:</strong> Investigate and resolve compatibility issues between Reclaim, Reuse, Recycle (Continued) and Vanilla Genetics Expanded. Review the loading save log for specific error messages and address them.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/BWRrd3lm">Trello Card</a></p>
+<h4 id="reclaim-reuse-recycle-continued-1">3. Reclaim, Reuse, Recycle (Continued)</h4>
+<p><strong>Priority:</strong> Medium
+<strong>Title:</strong> Adjust skill requirements for refurbish work
+<strong>Implementation Idea:</strong> Modify the skill requirements for the refurbish work giver to allow pawns with both crafting and doctoring skills to perform the task, accommodating mechanoid playthroughs.
+<strong>Confidence:</strong> High
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/TgiYw73k">Trello Card</a></p>
+<h3 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h3>
+<h4 id="review-and-optimize-the-specialdisplaystats-method-in-building_r3worktable">1. Review and optimize the <code>SpecialDisplayStats</code> method in <code>Building_R3WorkTable</code></h4>
+<p><strong>Priority:</strong> Low
+<strong>Implementation Idea:</strong> Review the <code>SpecialDisplayStats</code> method for any potential performance improvements or optimizations that can be made without affecting functionality.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h4 id="investigate-and-fix-potential-issues-in-recipeworker_harvest.consumeingredient">2. Investigate and fix potential issues in <code>RecipeWorker_Harvest.ConsumeIngredient</code></h4>
+<p><strong>Priority:</strong> Low
+<strong>Implementation Idea:</strong> Examine the <code>ConsumeIngredient</code> method for any potential bugs or improvements that can be made to ensure proper ingredient consumption during harvesting.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h3 id="deferred-work-section">Deferred-work section</h3>
+<h4 id="reclaim-reuse-recycle-continued-2">1. Reclaim, Reuse, Recycle (Continued)</h4>
+<p><strong>Priority:</strong> Lowest
+<strong>Title:</strong> Investigate and resolve compatibility issues with Vanilla Genetics Expanded
+<strong>Implementation Idea:</strong> Investigate the compatibility issues between Reclaim, Reuse, Recycle (Continued) and Vanilla Genetics Expanded, and address any underlying issues that may be causing the crashes.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/BWRrd3lm">Trello Card</a></p>
+<h4 id="reclaimreuserecycle-fix-invalidcastexception-in-getcomplexity-on-coreclr-rimworld-1.7">2. ReclaimReuseRecycle - Fix InvalidCastException in GetComplexity on CoreCLR (RimWorld 1.7)</h4>
+<p><strong>Priority:</strong> Lowest
+<strong>Title:</strong> Ensure compatibility with RimWorld 1.7 on CoreCLR
+<strong>Implementation Idea:</strong> Ensure that Reclaim, Reuse, Recycle (Continued) is fully compatible with the new .NET/CoreCLR runtime in RimWorld 1.7, addressing any compatibility issues and ensuring smooth operation.
+<strong>Confidence:</strong> Medium
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/Mqo7Yz30">Trello Card</a></p>
+
+</body>
+</html>
