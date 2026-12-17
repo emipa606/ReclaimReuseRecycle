@@ -199,8 +199,7 @@ public static class ThingDefGenerator_Reclaimed
             return Complexity.Primitive;
         }
 
-        var tech = (TechLevel?)techLevels.Where(tl => tl != TechLevel.Undefined).Cast<byte?>()
-            .Min(); // min non 'undefined' techlevel
+        var tech = techLevels.Where(tl => tl != TechLevel.Undefined).Min(); // min non 'undefined' techlevel
 
         switch (tech)
         {
